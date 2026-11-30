@@ -18,7 +18,7 @@ permissions:
 
 env:
   AWS_REGION: eu-north-1
-  TF_VAR_ALLOWED_SUBJECTS: ${{ vars.TF_ALLOWED_SUBJECTS }}  
+  TF_VAR_allowed_subjects: ${{ vars.TF_ALLOWED_SUBJECTS }}  
 
 
 jobs:
