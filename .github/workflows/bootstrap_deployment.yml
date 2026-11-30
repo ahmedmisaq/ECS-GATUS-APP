@@ -18,6 +18,7 @@ permissions:
 
 env:
   AWS_REGION: eu-north-1
+  TF_VAR_ALLOWED_SUBJECTS: ${{ vars.TF_ALLOWED_SUBJECTS }}  
 
 
 jobs:
@@ -25,8 +26,8 @@ jobs:
     runs-on: ubuntu-latest
 
     defaults:
-      run:
-        working-directory: ./bootstrap/bootstrap_oicd
+     run:
+        working-directory: ./bootstrap/bootstrap_s3_remote
 
     steps:
       - uses: actions/checkout@v4
