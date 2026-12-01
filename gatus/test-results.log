@@ -1,0 +1,128 @@
+?   	github.com/TwiN/gatus/v5	[no test files]
+?   	github.com/TwiN/gatus/v5/alerting	[no test files]
+ok  	github.com/TwiN/gatus/v5/alerting/alert	(cached)
+ok  	github.com/TwiN/gatus/v5/alerting/provider	(cached)
+ok  	github.com/TwiN/gatus/v5/alerting/provider/awsses	(cached)
+ok  	github.com/TwiN/gatus/v5/alerting/provider/clickup	(cached)
+ok  	github.com/TwiN/gatus/v5/alerting/provider/custom	(cached)
+ok  	github.com/TwiN/gatus/v5/alerting/provider/datadog	(cached)
+ok  	github.com/TwiN/gatus/v5/alerting/provider/discord	(cached)
+ok  	github.com/TwiN/gatus/v5/alerting/provider/email	(cached)
+ok  	github.com/TwiN/gatus/v5/alerting/provider/gitea	(cached)
+ok  	github.com/TwiN/gatus/v5/alerting/provider/github	(cached)
+ok  	github.com/TwiN/gatus/v5/alerting/provider/gitlab	(cached)
+ok  	github.com/TwiN/gatus/v5/alerting/provider/googlechat	(cached)
+ok  	github.com/TwiN/gatus/v5/alerting/provider/gotify	(cached)
+ok  	github.com/TwiN/gatus/v5/alerting/provider/homeassistant	(cached)
+ok  	github.com/TwiN/gatus/v5/alerting/provider/ifttt	(cached)
+ok  	github.com/TwiN/gatus/v5/alerting/provider/ilert	(cached)
+ok  	github.com/TwiN/gatus/v5/alerting/provider/incidentio	(cached)
+ok  	github.com/TwiN/gatus/v5/alerting/provider/line	(cached)
+ok  	github.com/TwiN/gatus/v5/alerting/provider/matrix	(cached)
+ok  	github.com/TwiN/gatus/v5/alerting/provider/mattermost	(cached)
+ok  	github.com/TwiN/gatus/v5/alerting/provider/messagebird	(cached)
+ok  	github.com/TwiN/gatus/v5/alerting/provider/n8n	(cached)
+ok  	github.com/TwiN/gatus/v5/alerting/provider/newrelic	(cached)
+ok  	github.com/TwiN/gatus/v5/alerting/provider/ntfy	(cached)
+ok  	github.com/TwiN/gatus/v5/alerting/provider/opsgenie	(cached)
+ok  	github.com/TwiN/gatus/v5/alerting/provider/pagerduty	(cached)
+ok  	github.com/TwiN/gatus/v5/alerting/provider/plivo	(cached)
+ok  	github.com/TwiN/gatus/v5/alerting/provider/pushover	(cached)
+ok  	github.com/TwiN/gatus/v5/alerting/provider/rocketchat	(cached)
+ok  	github.com/TwiN/gatus/v5/alerting/provider/sendgrid	(cached)
+ok  	github.com/TwiN/gatus/v5/alerting/provider/signal	(cached)
+ok  	github.com/TwiN/gatus/v5/alerting/provider/signl4	(cached)
+ok  	github.com/TwiN/gatus/v5/alerting/provider/slack	(cached)
+ok  	github.com/TwiN/gatus/v5/alerting/provider/splunk	(cached)
+ok  	github.com/TwiN/gatus/v5/alerting/provider/squadcast	(cached)
+ok  	github.com/TwiN/gatus/v5/alerting/provider/teams	(cached)
+ok  	github.com/TwiN/gatus/v5/alerting/provider/teamsworkflows	(cached)
+ok  	github.com/TwiN/gatus/v5/alerting/provider/telegram	(cached)
+ok  	github.com/TwiN/gatus/v5/alerting/provider/twilio	(cached)
+ok  	github.com/TwiN/gatus/v5/alerting/provider/vonage	(cached)
+ok  	github.com/TwiN/gatus/v5/alerting/provider/webex	(cached)
+ok  	github.com/TwiN/gatus/v5/alerting/provider/zapier	(cached)
+ok  	github.com/TwiN/gatus/v5/alerting/provider/zulip	(cached)
+ok  	github.com/TwiN/gatus/v5/api	(cached)
+--- FAIL: TestCanPerformStartTLS (0.00s)
+    --- FAIL: TestCanPerformStartTLS/valid_starttls (150.04s)
+        client_test.go:240: CanPerformStartTLS() err=read tcp 10.57.67.11:54653->192.178.223.108:587: read: operation timed out, wantErr=false
+2026/11/23 08:50:01 [client.QueryDNS] Error exchanging DNS message: read udp 10.57.67.11:55818->8.8.8.8:53: i/o timeout
+2026/11/23 08:50:03 [client.QueryDNS] Error exchanging DNS message: read udp 10.57.67.11:55351->8.8.8.8:53: i/o timeout
+--- FAIL: TestCanCreateConnection (5.00s)
+    client_test.go:330: should've succeeded, because that IP should always™ be up
+2026/11/23 08:50:05 [client.QueryDNS] Error exchanging DNS message: read udp 10.57.67.11:59071->8.8.8.8:53: i/o timeout
+2026/11/23 08:50:07 [client.QueryDNS] Error exchanging DNS message: read udp 10.57.67.11:63919->8.8.8.8:53: i/o timeout
+2026/11/23 08:50:09 [client.QueryDNS] Error exchanging DNS message: read udp 10.57.67.11:50577->8.8.8.8:53: i/o timeout
+2026/11/23 08:50:11 [client.QueryDNS] Error exchanging DNS message: read udp 10.57.67.11:52752->8.8.8.8:53: i/o timeout
+2026/11/23 08:50:13 [client.QueryDNS] Error exchanging DNS message: read udp 10.57.67.11:53127->1.1.1.1:53: i/o timeout
+2026/11/23 08:50:15 [client.QueryDNS] Error exchanging DNS message: read udp 10.57.67.11:49591->1.1.1.1:53: i/o timeout
+2026/11/23 08:50:15 [client.QueryDNS] Error exchanging DNS message: dns: domain must be fully qualified
+--- FAIL: TestQueryDNS (16.14s)
+    --- FAIL: TestQueryDNS/test_Config_with_type_A (2.00s)
+        client_test.go:555: expected DNSRCode to be NOERROR, got 
+        client_test.go:568: got , expected result __IPV4__
+    --- FAIL: TestQueryDNS/test_Config_with_type_AAAA (2.00s)
+        client_test.go:555: expected DNSRCode to be NOERROR, got 
+        client_test.go:574: got , expected result __IPV6__
+    --- FAIL: TestQueryDNS/test_Config_with_type_CNAME (2.00s)
+        client_test.go:555: expected DNSRCode to be NOERROR, got 
+        client_test.go:579: got , expected result dyna.wikimedia.org.
+    --- FAIL: TestQueryDNS/test_Config_with_type_MX (2.00s)
+        client_test.go:555: expected DNSRCode to be NOERROR, got 
+        client_test.go:579: got , expected result .
+    --- FAIL: TestQueryDNS/test_Config_with_type_NS (2.00s)
+        client_test.go:555: expected DNSRCode to be NOERROR, got 
+        client_test.go:560: got , expected result *.ns.cloudflare.com.,
+    --- FAIL: TestQueryDNS/test_Config_with_type_PTR (2.00s)
+        client_test.go:555: expected DNSRCode to be NOERROR, got 
+        client_test.go:579: got , expected result dns.google.
+    --- FAIL: TestQueryDNS/test_Config_with_type_PTR_and_forward_IP_/_no_in-addr (2.00s)
+        client_test.go:555: expected DNSRCode to be NOERROR, got 
+        client_test.go:579: got , expected result one.one.one.one.
+    --- FAIL: TestQueryDNS/test_Config_with_type_TXT (2.00s)
+        client_test.go:555: expected DNSRCode to be NOERROR, got 
+        client_test.go:560: got , expected result *v=spf1*,
+FAIL
+FAIL	github.com/TwiN/gatus/v5/client	421.801s
+ok  	github.com/TwiN/gatus/v5/config	(cached)
+ok  	github.com/TwiN/gatus/v5/config/announcement	(cached)
+--- FAIL: TestChecker_IsConnected (5.00s)
+    connectivity_test.go:60: expected checker.IsConnected() to be true
+FAIL
+FAIL	github.com/TwiN/gatus/v5/config/connectivity	6.172s
+2026/11/23 08:43:17 [client.QueryDNS] Error exchanging DNS message: read udp 10.57.67.11:51344->8.8.8.8:53: i/o timeout
+--- FAIL: TestIntegrationEvaluateHealthForDNS (2.00s)
+    endpoint_test.go:990: Conditions '[DNS_RCODE] == NOERROR' and '[BODY] == pat(*.*.*.*)' should have been a success
+    endpoint_test.go:993: Because the connection has been established, result.Connected should've been true
+    endpoint_test.go:996: Because all conditions passed, this should have been a success
+FAIL
+FAIL	github.com/TwiN/gatus/v5/config/endpoint	10.268s
+ok  	github.com/TwiN/gatus/v5/config/endpoint/dns	(cached)
+?   	github.com/TwiN/gatus/v5/config/endpoint/heartbeat	[no test files]
+ok  	github.com/TwiN/gatus/v5/config/endpoint/ssh	(cached)
+ok  	github.com/TwiN/gatus/v5/config/endpoint/ui	(cached)
+ok  	github.com/TwiN/gatus/v5/config/gontext	(cached)
+ok  	github.com/TwiN/gatus/v5/config/key	(cached)
+ok  	github.com/TwiN/gatus/v5/config/maintenance	(cached)
+?   	github.com/TwiN/gatus/v5/config/remote	[no test files]
+ok  	github.com/TwiN/gatus/v5/config/suite	(cached)
+ok  	github.com/TwiN/gatus/v5/config/tunneling	(cached)
+ok  	github.com/TwiN/gatus/v5/config/tunneling/sshtunnel	(cached)
+ok  	github.com/TwiN/gatus/v5/config/ui	(cached)
+ok  	github.com/TwiN/gatus/v5/config/web	(cached)
+ok  	github.com/TwiN/gatus/v5/controller	(cached)
+ok  	github.com/TwiN/gatus/v5/jsonpath	(cached)
+ok  	github.com/TwiN/gatus/v5/metrics	(cached)
+ok  	github.com/TwiN/gatus/v5/pattern	(cached)
+ok  	github.com/TwiN/gatus/v5/security	(cached)
+?   	github.com/TwiN/gatus/v5/storage	[no test files]
+ok  	github.com/TwiN/gatus/v5/storage/store	(cached)
+?   	github.com/TwiN/gatus/v5/storage/store/common	[no test files]
+ok  	github.com/TwiN/gatus/v5/storage/store/common/paging	(cached)
+ok  	github.com/TwiN/gatus/v5/storage/store/memory	(cached)
+ok  	github.com/TwiN/gatus/v5/storage/store/sql	(cached)
+?   	github.com/TwiN/gatus/v5/test	[no test files]
+ok  	github.com/TwiN/gatus/v5/watchdog	(cached)
+ok  	github.com/TwiN/gatus/v5/web	(cached)
+FAIL

@@ -1,13 +1,3 @@
-resource "aws_ecs_cluster" "main" {
-  name = "gatus-app"
-
-  setting {
-    name  = "containerInsights"
-    value = "enabled"
-  }
-}
-
-
 resource "aws_ecs_task_definition" "gatus-app" {
     requires_compatibilities = ["FARGATE"]
     network_mode = "awsvpc"
