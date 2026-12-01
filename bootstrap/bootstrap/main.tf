@@ -1,3 +1,4 @@
+# S3 Bucket to capture terraform state with state-locking
 resource "aws_s3_bucket" "tf_remote_state" {
   bucket        = "gatus-remote-state432102"
   force_destroy = true
