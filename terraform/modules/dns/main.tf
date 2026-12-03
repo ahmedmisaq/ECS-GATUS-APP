@@ -51,9 +51,9 @@ resource "aws_acm_certificate_validation" "certificate_validation" {
 
 resource "cloudflare_dns_record" "gatus_dns" {
   zone_id = data.cloudflare_zone.zone_lookup.id
-  name = var.cloudflare_dns_name
-  ttl = 3600
-  type = "CNAME"
+  name    = var.cloudflare_dns_name
+  ttl     = 3600
+  type    = "CNAME"
   proxied = false
   content = "gatus-terraform-alb-1771821270.eu-north-1.elb.amazonaws.com"
 }

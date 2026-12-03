@@ -20,8 +20,3 @@ variable "target_group_arn" {
   description = "ALB Target Gropup ARN"
   type        = string
 }
-
-variable "ecr_sha" {
-  description = "ECR Commit Sha"
-  type = string
-}

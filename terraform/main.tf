@@ -1,7 +1,7 @@
 module "networking" {
-  source              = "./modules/networking"
-  vpc_cidr            = var.vpc_cidr
-  public_subnet_cidr  = var.public_subnet_cidr
+  source             = "./modules/networking"
+  vpc_cidr           = var.vpc_cidr
+  public_subnet_cidr = var.public_subnet_cidr
   private_subnet_ids = var.private_subnet_ids
 }
 
@@ -37,18 +37,17 @@ module "dns" {
 }
 
 module "ecs" {
-  source = "./modules/ecs"
-  ecr_url = module.ecr.ecr_url
-  iam_role_arn = module.IAM.iam_role_arn
-  sg_ecs = module.sg.Gatus_Security_Group_ecs_id
+  source             = "./modules/ecs"
+  ecr_url            = module.ecr.ecr_url
+  iam_role_arn       = module.IAM.iam_role_arn
+  sg_ecs             = module.sg.Gatus_Security_Group_ecs_id
   private_subnet_ids = module.networking.Private_subnet_ids
-  target_group_arn = module.alb.alb_target_group_arn
-  ecr_sha = var.ecr_sha
+  target_group_arn   = module.alb.alb_target_group_arn
 }
 
 module "IAM" {
-  source = "./modules/IAM"
-  iam_role_arn = module.IAM.iam_role_arn
-  sg_ecs = module.sg.Gatus_Security_Group_ecs_id
+  source             = "./modules/IAM"
+  iam_role_arn       = module.IAM.iam_role_arn
+  sg_ecs             = module.sg.Gatus_Security_Group_ecs_id
   private_subnet_ids = var.private_subnet_ids
 }

@@ -48,8 +48,3 @@ variable "domain_name" {
   description = "Domain name for the ACM certificate"
   type        = string
 }
-
-variable "ecr_sha" {
-  description = "ECR Commit Sha"
-  type = string
-}
