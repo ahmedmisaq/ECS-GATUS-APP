@@ -1,4 +1,4 @@
-name: Deploy Infrastructuree 
+name: Deploy Infrastructure
 
 on:
   push:
