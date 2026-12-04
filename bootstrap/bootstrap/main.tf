@@ -1,7 +1,10 @@
 # S3 Bucket to capture terraform state with state-locking
 resource "aws_s3_bucket" "tf_remote_state" {
   bucket        = "gatus-remote-state432102"
-  force_destroy = true
+  force_destroy = false
+  lifecycle {
+  prevent_destroy = true
+}
 }
 
 resource "aws_s3_bucket_versioning" "tf_remote_state" {
@@ -90,10 +93,10 @@ resource "aws_iam_policy" "github_policy" {
           "ecr:PutImage",
           "ecr:UploadLayerPart",
           "ecr:BatchGetImage",
-          "ecr:BatchCheckLayerAvailability"
+          "ecr:BatchCheckLayerAvailability",
         ]
         Effect   = "Allow"
-        Resource = data.aws_ecr_repository.Gatus_ECR.arn
+        Resource = "arn:aws:ecr:eu-north-1:117889972608:repository/gatus-terraform-ecr"
       },
       {
         "Effect" : "Allow",
@@ -133,8 +136,8 @@ data "aws_iam_policy_document" "github_actions_s3_access" {
 
     actions = [
       "s3:ListBucket",
-      "s3:GetEncryptionConfiguration",
       "s3:GetBucketLocation",
+      "s3:GetEncryptionConfiguration",
     ]
     resources = [
       aws_s3_bucket.tf_remote_state.arn,
@@ -144,7 +147,7 @@ data "aws_iam_policy_document" "github_actions_s3_access" {
   statement {
     actions = [
       "s3:GetObject",
-      "s3:PutObject"
+      "s3:PutObject",
     ]
 
     resources = [
@@ -158,8 +161,6 @@ data "aws_iam_policy_document" "github_actions_s3_access" {
       "s3:GetObject",
       "s3:PutObject",
       "s3:DeleteObject",
-      "S3:GetBucketEncryption",
-      "s3:GetEncryptionConfiguration"
     ]
 
     resources = [
@@ -181,13 +182,6 @@ resource "aws_iam_policy" "github_route_table_policy" {
 
 
 data "aws_iam_policy_document" "github_actions_route_table_access" {
-  statement {
-
-    actions = [
-      "ec2:DescribeRouteTables",
-    ]
-    resources = ["*"]
-  }
 
   statement {
     sid    = "EC2ReadAccess"
@@ -201,10 +195,26 @@ data "aws_iam_policy_document" "github_actions_route_table_access" {
       "ec2:DescribeSecurityGroups",
       "ec2:DescribeNatGateways",
       "ec2:DescribeInternetGateways",
-      "ec2:DescribeAddressesAttribute"
+      "ec2:DescribeAddressesAttribute",
     ]
 
     resources = ["*"]
+  }
+
+
+  statement {
+    sid    = "EC2WriteAccess"
+    effect = "Allow"
+
+    actions = [
+      "ec2:CreateVpc",
+      "ec2:AllocateAddress"
+    ]
+
+    resources = [
+    "arn:aws:ec2:eu-north-1:117889972608:vpc/*",
+    "arn:aws:ec2:eu-north-1:117889972608:elastic-ip/*"
+    ]
   }
 
   statement {
@@ -219,13 +229,38 @@ data "aws_iam_policy_document" "github_actions_route_table_access" {
       "ecr:DescribeRepositories",
       "acm:DescribeCertificate",
       "ecs:DescribeClusters",
+      "ecs:CreateCluster",
       "s3:GetEncryptionConfiguration",
       "ec2:DescribeVpcAttribute",
       "EC2:DescribeAvailabilityZones",
       "acm:ListTagsForCertificate",
-      "ecr:ListTagsForResource"
+      "ecr:ListTagsForResource",
     ]
     resources = ["*"]
+  }
+
+   statement {
+    sid    = "WriteReadAccess"
+    effect = "Allow"
+
+    actions = [
+      "ecs:CreateCluster",
+    ]
+    resources = ["*"]
+  }
+
+
+    statement {
+    sid    = "IAMWriteAccess"
+    effect = "Allow"
+
+    actions = [
+      "iam:CreateRole",
+      "iam:CreatePolicy"
+    ]
+    resources = [
+    "arn:aws:ecs:eu-north-1:117889972608:cluster/*"
+    ]
   }
 
   statement {
@@ -233,9 +268,10 @@ data "aws_iam_policy_document" "github_actions_route_table_access" {
     effect = "Allow"
 
     actions = [
-      "acm:ListTagsForCertificate"
+      "acm:ListTagsForCertificate",
+      "acm:RequestCertificate"
     ]
-    resources = ["arn:aws:acm:eu-north-1:117889972608:certificate/ca00e948-28a9-4130-ad90-ef5e519c42f5"]
+    resources = ["*"]
   }
 
   statement {
@@ -243,9 +279,10 @@ data "aws_iam_policy_document" "github_actions_route_table_access" {
     effect = "Allow"
 
     actions = [
-      "ecr:ListTagsForResource"
+      "ecr:ListTagsForResource",
+      "ecr:CreateRepository"
     ]
-    resources = ["arn:aws:ecr:eu-north-1:117889972608:repository/gatus-terraform-ecr"]
+    resources = ["arn:aws:ecr:eu-north-1:117889972608:repository/*"]
   }
 
 
@@ -254,7 +291,10 @@ data "aws_iam_policy_document" "github_actions_route_table_access" {
     effect = "Allow"
 
     actions = [
-      "s3:GetEncryptionConfiguration"
+      "s3:GetEncryptionConfiguration",
+      "s3:CreateBucket",
+      "s3:PutEncryptionConfiguration"
+
     ]
     resources = ["arn:aws:s3:::gatus-alb-logs-345678"]
   }
@@ -265,31 +305,11 @@ data "aws_iam_policy_document" "github_actions_route_table_access" {
     effect = "Allow"
 
     actions = [
-      "elasticloadbalancing:DescribeLoadBalancers"
+      "elasticloadbalancing:DescribeLoadBalancers",
+      "elasticloadbalancing:DescribeTargetGroups",
     ]
 
-    resources = ["arn:aws:elasticloadbalancing:eu-north-1:117889972608:loadbalancer/app/gatus-terraform-alb/9b0ec9602a657d3a"]
-  }
-
-  statement {
-    sid    = "ELLTGReadAccess"
-    effect = "Allow"
-
-    actions = [
-      "elasticloadbalancing:DescribeTargetGroups"
-    ]
-    resources = ["arn:aws:elasticloadbalancing:eu-north-1:117889972608:targetgroup/tf-8fddc1f323a050b901b76d7336/f3836fb6a07b1851"]
-  }
-
-
-  statement {
-    sid    = "ELBv2LoadbalancerReadAccess"
-    effect = "Allow"
-
-    actions = [
-      "elasticloadbalancing:DescribeLoadBalancers"
-    ]
-    resources = ["arn:aws:elasticloadbalancing:eu-north-1:117889972608:loadbalancer/app/gatus-terraform-alb/9b0ec9602a657d3a"]
+    resources = ["*"]
   }
 }
 
