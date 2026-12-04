@@ -106,12 +106,6 @@ resource "aws_iam_policy" "github_policy" {
     ]
   })
 }
-
-data "aws_ecr_repository" "Gatus_ECR" {
-  name = "gatus-terraform-ecr"
-}
-
-
 resource "aws_iam_role_policy_attachment" "github_policy_attachment" {
   role       = aws_iam_role.github_actions_role.name
   policy_arn = aws_iam_policy.github_policy.arn
@@ -208,7 +202,8 @@ data "aws_iam_policy_document" "github_actions_route_table_access" {
 
     actions = [
       "ec2:CreateVpc",
-      "ec2:AllocateAddress"
+      "ec2:AllocateAddress",
+      "ec2:CreateTags"
     ]
 
     resources = [
@@ -216,6 +211,20 @@ data "aws_iam_policy_document" "github_actions_route_table_access" {
     "arn:aws:ec2:eu-north-1:117889972608:elastic-ip/*"
     ]
   }
+
+  statement {
+  sid    = "ECSWriteAccess"
+  effect = "Allow"
+
+  actions = [
+    "ecs:CreateCluster",
+    "ecs:TagResource"
+  ]
+
+  resources = [
+    "arn:aws:ecs:eu-north-1:117889972608:cluster/gatus-app"
+  ]
+}
 
   statement {
     sid    = "IAMReadAccess"
@@ -229,7 +238,6 @@ data "aws_iam_policy_document" "github_actions_route_table_access" {
       "ecr:DescribeRepositories",
       "acm:DescribeCertificate",
       "ecs:DescribeClusters",
-      "ecs:CreateCluster",
       "s3:GetEncryptionConfiguration",
       "ec2:DescribeVpcAttribute",
       "EC2:DescribeAvailabilityZones",
@@ -238,18 +246,6 @@ data "aws_iam_policy_document" "github_actions_route_table_access" {
     ]
     resources = ["*"]
   }
-
-   statement {
-    sid    = "WriteReadAccess"
-    effect = "Allow"
-
-    actions = [
-      "ecs:CreateCluster",
-    ]
-    resources = ["*"]
-  }
-
-
     statement {
     sid    = "IAMWriteAccess"
     effect = "Allow"
@@ -259,8 +255,9 @@ data "aws_iam_policy_document" "github_actions_route_table_access" {
       "iam:CreatePolicy"
     ]
     resources = [
-    "arn:aws:ecs:eu-north-1:117889972608:cluster/*"
-    ]
+      "arn:aws:iam::117889972608:role/gatus-execution-role",
+      "arn:aws:iam::117889972608:policy/gatus-app-ecr"
+  ]
   }
 
   statement {
@@ -269,7 +266,8 @@ data "aws_iam_policy_document" "github_actions_route_table_access" {
 
     actions = [
       "acm:ListTagsForCertificate",
-      "acm:RequestCertificate"
+      "acm:RequestCertificate",
+      "acm:AddTagsToCertificate"
     ]
     resources = ["*"]
   }
@@ -280,7 +278,8 @@ data "aws_iam_policy_document" "github_actions_route_table_access" {
 
     actions = [
       "ecr:ListTagsForResource",
-      "ecr:CreateRepository"
+      "ecr:CreateRepository",
+      "ecr:TagResource"
     ]
     resources = ["arn:aws:ecr:eu-north-1:117889972608:repository/*"]
   }
