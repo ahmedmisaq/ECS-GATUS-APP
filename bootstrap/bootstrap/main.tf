@@ -194,7 +194,7 @@ data "aws_iam_policy_document" "github_actions_route_table_access" {
       "ec2:CreateSubnet",
       "ec2:CreateInternetGateway",
       "ec2:CreateSecurityGroup",
-      "ec2:DescribeNetworkInterfaces"
+      "ec2:DescribeNetworkInterfaces",
     ]
 
     resources = ["*"]
@@ -219,7 +219,8 @@ data "aws_iam_policy_document" "github_actions_route_table_access" {
       "ec2:CreateRoute",
       "ec2:AssociateRouteTable",
       "ec2:DeleteInternetGateway",
-      "ec2:CreateRouteTable"
+      "ec2:CreateRouteTable",
+      "ec2:CreateNatGateway"
 
     ]
 
@@ -335,7 +336,8 @@ data "aws_iam_policy_document" "github_actions_route_table_access" {
       "elasticloadbalancing:CreateTargetGroup",
       "elasticloadbalancing:AddTags",
       "elasticloadbalancing:ModifyTargetGroupAttributes",
-      "elasticloadbalancing:DescribeTargetGroupAttributes"
+      "elasticloadbalancing:DescribeTargetGroupAttributes",
+      "elasticloadbalancing:DescribeTags"
     ]
 
     resources = ["*"]
