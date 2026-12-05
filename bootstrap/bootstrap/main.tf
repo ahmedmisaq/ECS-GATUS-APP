@@ -221,7 +221,6 @@ data "aws_iam_policy_document" "github_actions_route_table_access" {
       "ec2:DeleteInternetGateway",
       "ec2:CreateRouteTable",
       "ec2:CreateNatGateway"
-
     ]
 
    resources = [
@@ -232,7 +231,8 @@ data "aws_iam_policy_document" "github_actions_route_table_access" {
     "arn:aws:ec2:eu-north-1:117889972608:security-group/*",
     "arn:aws:ec2:eu-north-1:117889972608:security-group/*",
     "arn:aws:ec2:eu-north-1:117889972608:route-table/*",
-    "arn:aws:ec2:eu-north-1:117889972608:subnet/*"
+    "arn:aws:ec2:eu-north-1:117889972608:subnet/*",
+    "arn:aws:ec2:eu-north-1:117889972608:natgateway/*"
   ]
   }
 
