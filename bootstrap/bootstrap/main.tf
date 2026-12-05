@@ -334,7 +334,8 @@ data "aws_iam_policy_document" "github_actions_route_table_access" {
       "elasticloadbalancing:DescribeTargetGroups",
       "elasticloadbalancing:CreateTargetGroup",
       "elasticloadbalancing:AddTags",
-      "elasticloadbalancing:ModifyTargetGroupAttributes"
+      "elasticloadbalancing:ModifyTargetGroupAttributes",
+      "elasticloadbalancing:DescribeTargetGroupAttributes"
     ]
 
     resources = ["*"]
