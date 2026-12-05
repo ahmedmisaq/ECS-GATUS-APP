@@ -190,6 +190,11 @@ data "aws_iam_policy_document" "github_actions_route_table_access" {
       "ec2:DescribeNatGateways",
       "ec2:DescribeInternetGateways",
       "ec2:DescribeAddressesAttribute",
+      "ec2:DeleteVpc",
+      "ec2:CreateSubnet",
+      "ec2:CreateInternetGateway",
+      "ec2:CreateSecurityGroup",
+      "ec2:DescribeNetworkInterfaces"
     ]
 
     resources = ["*"]
@@ -203,13 +208,31 @@ data "aws_iam_policy_document" "github_actions_route_table_access" {
     actions = [
       "ec2:CreateVpc",
       "ec2:AllocateAddress",
-      "ec2:CreateTags"
+      "ec2:CreateTags",
+      "ec2:ModifyVpcAttribute",
+      "ec2:ModifySubnetAttribute",
+      "ec2:AttachInternetGateway",
+      "ec2:RevokeSecurityGroupEgress",
+      "ec2:AuthorizeSecurityGroupIngress",
+      "ec2:AuthorizeSecurityGroupEgress",
+      "ec2:RevokeSecurityGroupIngress",
+      "ec2:CreateRoute",
+      "ec2:AssociateRouteTable",
+      "ec2:DeleteInternetGateway",
+      "ec2:CreateRouteTable"
+
     ]
 
-    resources = [
+   resources = [
     "arn:aws:ec2:eu-north-1:117889972608:vpc/*",
-    "arn:aws:ec2:eu-north-1:117889972608:elastic-ip/*"
-    ]
+    "arn:aws:ec2:eu-north-1:117889972608:elastic-ip/*",
+    "arn:aws:ec2:eu-north-1:117889972608:subnet/*",
+    "arn:aws:ec2:eu-north-1:117889972608:internet-gateway/*",
+    "arn:aws:ec2:eu-north-1:117889972608:security-group/*",
+    "arn:aws:ec2:eu-north-1:117889972608:security-group/*",
+    "arn:aws:ec2:eu-north-1:117889972608:route-table/*",
+    "arn:aws:ec2:eu-north-1:117889972608:subnet/*"
+  ]
   }
 
   statement {
@@ -234,6 +257,8 @@ data "aws_iam_policy_document" "github_actions_route_table_access" {
       "iam:Generate*",
       "iam:Get*",
       "iam:List*",
+      "iam:TagPolicy",
+      "iam:TagRole",
       "s3:GetBucketPolicy",
       "ecr:DescribeRepositories",
       "acm:DescribeCertificate",
@@ -252,7 +277,8 @@ data "aws_iam_policy_document" "github_actions_route_table_access" {
 
     actions = [
       "iam:CreateRole",
-      "iam:CreatePolicy"
+      "iam:CreatePolicy",
+      "iam:AttachRolePolicy"
     ]
     resources = [
       "arn:aws:iam::117889972608:role/gatus-execution-role",
@@ -306,6 +332,9 @@ data "aws_iam_policy_document" "github_actions_route_table_access" {
     actions = [
       "elasticloadbalancing:DescribeLoadBalancers",
       "elasticloadbalancing:DescribeTargetGroups",
+      "elasticloadbalancing:CreateTargetGroup",
+      "elasticloadbalancing:AddTags",
+      "elasticloadbalancing:ModifyTargetGroupAttributes"
     ]
 
     resources = ["*"]
