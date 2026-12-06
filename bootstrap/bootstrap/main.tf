@@ -350,8 +350,8 @@ data "aws_iam_policy_document" "github_actions_route_table_access" {
 
     actions = [
       "ecr:ListTagsForResource",
-      "ecr:CreateRepository",
-      "ecr:TagResource"
+      "ecr:DescribeImages",
+      "ecr:DescribeRepositories"
     ]
     resources = ["arn:aws:ecr:eu-north-1:117889972608:repository/*"]
   }
@@ -362,10 +362,10 @@ data "aws_iam_policy_document" "github_actions_route_table_access" {
     effect = "Allow"
 
     actions = [
-      "s3:GetEncryptionConfiguration",
-      "s3:CreateBucket",
-      "s3:PutEncryptionConfiguration"
-
+      "s3:ListBucket",
+      "s3:GetBucketLocation",
+      "s3:GetBucketTagging",
+      "s3:GetEncryptionConfiguration"
     ]
     resources = ["arn:aws:s3:::gatus-alb-logs-345678"]
   }
