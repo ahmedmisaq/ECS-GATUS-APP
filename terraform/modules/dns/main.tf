@@ -27,18 +27,12 @@ resource "aws_acm_certificate" "certificate" {
 }
 
 resource "cloudflare_dns_record" "dns_validation" {
-  for_each = {
-    for dvo in aws_acm_certificate.certificate.domain_validation_options : dvo.domain_name => {
-      name   = dvo.resource_record_name
-      record = dvo.resource_record_value
-      type   = dvo.resource_record_type
-    }
-  }
+  for_each = toset([var.domain_name]) 
 
   zone_id = data.cloudflare_zone.zone_lookup.id
-  name    = each.value.name
-  content = each.value.record
-  type    = each.value.type
+  name    = one(aws_acm_certificate.certificate.domain_validation_options).resource_record_name
+  content = one(aws_acm_certificate.certificate.domain_validation_options).resource_record_value
+  type    = one(aws_acm_certificate.certificate.domain_validation_options).resource_record_type
   ttl     = 60
   proxied = false
 }

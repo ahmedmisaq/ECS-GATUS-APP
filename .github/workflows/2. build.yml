@@ -2,7 +2,7 @@ name: CI - Build & Push
 
 on:
   workflow_run:
-    workflows: [Deploy Infrastructure]
+    workflows: [Deploy Infrastructureee]
     types: [completed]
     branches: [main]
   

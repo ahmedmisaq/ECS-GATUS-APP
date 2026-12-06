@@ -5,3 +5,5 @@ allowed_subjects             = ["repo:ahmedmisaq@51420187/ECS-GATUS-APP@14045521
 ecr_repository_name          = "gatus-terraform-ecr"
 ecs_task_execution_role_name = "ecs_task_execution"
 ecs_task_role_name           = "gatus-execution-role"
+ecr                          = "gatus-terraform-ecr"
+bucket_name                  = "gatus-alb-logs-345678"

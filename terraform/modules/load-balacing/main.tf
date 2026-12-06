@@ -1,10 +1,5 @@
-resource "aws_s3_bucket" "alb_logs" {
+data "aws_s3_bucket" "alb_logs" {
   bucket = var.bucket_name
-
-  tags = {
-    Name        = "alb-logs"
-    Environment = "prod"
-  }
 }
 
 
@@ -17,52 +12,14 @@ resource "aws_alb" "Gatus_alb" {
   subnets = var.public_subnet_cidr
 
   access_logs {
-    bucket  = aws_s3_bucket.alb_logs.id
+    bucket  = data.aws_s3_bucket.alb_logs.id
     enabled = true
   }
 
   tags = {
     Environment = "prod"
   }
-  depends_on = [aws_s3_bucket_policy.allow_access_from_another_account]
 }
-
-
-resource "aws_s3_bucket_policy" "allow_access_from_another_account" {
-  bucket = aws_s3_bucket.alb_logs.id
-  policy = data.aws_iam_policy_document.allow_access_from_another_account.json
-}
-
-data "aws_iam_policy_document" "allow_access_from_another_account" {
-  statement {
-    principals {
-      type        = "Service"
-      identifiers = ["logdelivery.elasticloadbalancing.amazonaws.com"]
-
-    }
-
-
-    actions = [
-      "s3:PutObject"
-    ]
-    resources = ["${aws_s3_bucket.alb_logs.arn}/AWSLogs/${data.aws_caller_identity.current.account_id}/*"]
-  }
-}
-
-data "aws_caller_identity" "current" {}
-
-
-resource "aws_s3_bucket_server_side_encryption_configuration" "s3_encryption" {
-  bucket = var.bucket_name
-
-  rule {
-    apply_server_side_encryption_by_default {
-      sse_algorithm = "AES256"
-    }
-  }
-}
-
-
 resource "aws_alb_target_group" "alb_target_group" {
   target_type = "ip"
   port        = 8080

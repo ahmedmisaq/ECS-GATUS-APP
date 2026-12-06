@@ -1,3 +1,48 @@
+resource "aws_s3_bucket" "alb_logs" {
+  bucket = var.bucket_name
+
+  tags = {
+    Name        = "alb-logs"
+    Environment = "prod"
+  }
+      lifecycle {
+    prevent_destroy = true
+  }
+}
+
+resource "aws_s3_bucket_policy" "allow_access_from_another_account" {
+  bucket = aws_s3_bucket.alb_logs.id
+  policy = data.aws_iam_policy_document.allow_access_from_another_account.json
+}
+
+data "aws_iam_policy_document" "allow_access_from_another_account" {
+  statement {
+    principals {
+      type        = "Service"
+      identifiers = ["logdelivery.elasticloadbalancing.amazonaws.com"]
+
+    }
+
+
+    actions = [
+      "s3:PutObject"
+    ]
+    resources = ["${aws_s3_bucket.alb_logs.arn}/AWSLogs/${data.aws_caller_identity.current.account_id}/*"]
+  }
+}
+
+data "aws_caller_identity" "current" {}
+
+resource "aws_s3_bucket_server_side_encryption_configuration" "s3_encryption" {
+  bucket = aws_s3_bucket.alb_logs.id
+
+  rule {
+    apply_server_side_encryption_by_default {
+      sse_algorithm = "AES256"
+    }
+  }
+}
+
 # S3 Bucket to capture terraform state with state-locking
 resource "aws_s3_bucket" "tf_remote_state" {
   bucket        = "gatus-remote-state432102"
@@ -348,4 +393,19 @@ data "aws_iam_policy_document" "github_actions_route_table_access" {
 resource "aws_iam_role_policy_attachment" "Route_table_Access_Policy_attachment" {
   role       = aws_iam_role.github_actions_role.name
   policy_arn = aws_iam_policy.github_route_table_policy.arn
+}
+
+
+resource "aws_ecr_repository" "Gatus_ECR" {
+  name                 = var.ecr
+  image_tag_mutability = "IMMUTABLE_WITH_EXCLUSION"
+
+  image_scanning_configuration {
+    scan_on_push = true
+  }
+
+  image_tag_mutability_exclusion_filter {
+    filter      = "latest"
+    filter_type = "WILDCARD"
+  }
 }

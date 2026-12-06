@@ -9,7 +9,7 @@ resource "aws_ecs_task_definition" "gatus-app" {
   container_definitions = jsonencode([
     {
       name      = "gatus"
-      image     = "${var.ecr_url}:$:latest"
+      image     = "${var.ecr_url}:latest"
       cpu       = 256
       memory    = 512
       essential = true
