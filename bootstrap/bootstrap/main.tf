@@ -265,7 +265,8 @@ data "aws_iam_policy_document" "github_actions_route_table_access" {
       "ec2:AssociateRouteTable",
       "ec2:DeleteInternetGateway",
       "ec2:CreateRouteTable",
-      "ec2:CreateNatGateway"
+      "ec2:CreateNatGateway",
+      "ec2:DisassociateRouteTable",
     ]
 
    resources = [
@@ -287,7 +288,13 @@ data "aws_iam_policy_document" "github_actions_route_table_access" {
 
   actions = [
     "ecs:CreateCluster",
-    "ecs:TagResource"
+    "ecs:TagResource",
+    "ecs:RegisterTaskDefinition",
+    "ecs:DeregisterTaskDefinition",
+    "ecs:CreateService",
+    "ecs:DeleteCluster",
+    "ec2:DeleteSecurityGroup",
+    "ecs:DeregisterTaskDefinition"
   ]
 
   resources = [
@@ -307,13 +314,24 @@ data "aws_iam_policy_document" "github_actions_route_table_access" {
       "iam:TagRole",
       "s3:GetBucketPolicy",
       "ecr:DescribeRepositories",
+      "ecr:CreateRepository",
+      "s3:PutEncryptionConfiguration",
       "acm:DescribeCertificate",
       "ecs:DescribeClusters",
+      "ecs:TagResource",
+      "ecs:RegisterTaskDefinition",
       "s3:GetEncryptionConfiguration",
       "ec2:DescribeVpcAttribute",
       "EC2:DescribeAvailabilityZones",
       "acm:ListTagsForCertificate",
       "ecr:ListTagsForResource",
+      "ecs:DescribeTaskDefinition",
+      "ecs:CreateService",
+      "ecs:DescribeServices",
+      "ecs:UpdateService",
+      "ecs:DeleteService",
+      "acm:DeleteCertificate",
+      "iam:DetachRolePolicy"
     ]
     resources = ["*"]
   }
@@ -324,7 +342,8 @@ data "aws_iam_policy_document" "github_actions_route_table_access" {
     actions = [
       "iam:CreateRole",
       "iam:CreatePolicy",
-      "iam:AttachRolePolicy"
+      "iam:AttachRolePolicy",
+      "iam:PassRole"
     ]
     resources = [
       "arn:aws:iam::117889972608:role/gatus-execution-role",
@@ -382,7 +401,16 @@ data "aws_iam_policy_document" "github_actions_route_table_access" {
       "elasticloadbalancing:AddTags",
       "elasticloadbalancing:ModifyTargetGroupAttributes",
       "elasticloadbalancing:DescribeTargetGroupAttributes",
-      "elasticloadbalancing:DescribeTags"
+      "elasticloadbalancing:DescribeTags",
+      "elasticloadbalancing:CreateLoadBalancer",
+      "elasticloadbalancing:ModifyLoadBalancerAttributes",
+      "elasticloadbalancing:DescribeLoadBalancerAttributes",
+      "elasticloadbalancing:DeleteLoadBalancer",
+      "elasticloadbalancing:CreateListener",
+      "elasticloadbalancing:DescribeListeners",
+      "elasticloadbalancing:DescribeListenerAttributes",
+      "elasticloadbalancing:DeleteListener",
+      "elasticloadbalancing:DeleteTargetGroup"
     ]
 
     resources = ["*"]
