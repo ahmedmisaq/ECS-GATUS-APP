@@ -1,12 +1,9 @@
 name: CI - Build & Push
 
 on:
-  workflow_run:
-    workflows: [Deploy Infrastructureee]
-    types: [completed]
+
+  push:
     branches: [main]
-  
-  workflow_dispatch:       
 
 concurrency:
   group: build-${{ github.ref }}
