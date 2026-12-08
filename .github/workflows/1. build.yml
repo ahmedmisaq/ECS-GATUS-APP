@@ -24,37 +24,41 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-        - name: Checkout code
-          uses: actions/checkout@v7
-        - name: Build docker Image
-          run: |
-           docker build -t ${{ env.ECR_REPOSITORY }}:${{ github.sha }} .
+      - name: Build and push multi-platform Docker image
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: |
+            ${{ steps.ecr-login.outputs.registry }}/${{ env.ECR_REPOSITORY }}:${{ github.sha }}
+            ${{ steps.ecr-login.outputs.registry }}/${{ env.ECR_REPOSITORY }}:latest           
 
-        - name: Scan image with Grype
-          uses: anchore/scan-action@v6
-          with:
+      - name: Scan image with Grype
+        uses: anchore/scan-action@v6
+        with:
             image: "${{ env.ECR_REPOSITORY }}:${{ github.sha }}"
             fail-build: "false"
             severity-cutoff: high
             output-format: table
 
 
-        - name: Configure AWS credentials (OIDC)
-          uses: aws-actions/configure-aws-credentials@v4
-          with:
+      - name: Configure AWS credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
            role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
            aws-region: ${{ env.AWS_REGION }}
 
 
-        - name: Login to Amazon ECR
-          id: ecr-login
-          uses: aws-actions/amazon-ecr-login@v2
+      - name: Login to Amazon ECR
+        id: ecr-login
+        uses: aws-actions/amazon-ecr-login@v2
           
           
-        - name: Tag and push image to ECR
-          env:
+      - name: Tag and push image to ECR
+        env:
             ECR_REGISTRY: ${{ steps.ecr-login.outputs.registry }}
-          run: |
+        run: |
            docker tag ${{ env.ECR_REPOSITORY }}:${{ github.sha }} \
             $ECR_REGISTRY/${{ env.ECR_REPOSITORY }}:${{ github.sha }}
 
