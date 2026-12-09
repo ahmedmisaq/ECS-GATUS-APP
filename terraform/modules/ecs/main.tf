@@ -9,7 +9,7 @@ resource "aws_ecs_task_definition" "gatus-app" {
   container_definitions = jsonencode([
     {
       name      = "gatus"
-      image     = "${var.ecr_url}:latest"
+      image     = "${var.ecr_url}:${var.ecr_sha}"
       cpu       = 256
       memory    = 512
       essential = true
@@ -41,12 +41,6 @@ resource "aws_ecs_service" "gatus_service" {
     target_group_arn = var.target_group_arn
     container_name   = "gatus"
     container_port   = 8080
-  }
-
-  lifecycle {
-    ignore_changes = [
-      task_definition
-    ]
   }
 
 }
