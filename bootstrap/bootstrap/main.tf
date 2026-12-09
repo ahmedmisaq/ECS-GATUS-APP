@@ -139,6 +139,10 @@ resource "aws_iam_policy" "github_policy" {
           "ecr:UploadLayerPart",
           "ecr:BatchGetImage",
           "ecr:BatchCheckLayerAvailability",
+          "ecr:DescribeImages",
+          "ecr:BatchGetImage",
+          "ecr:GetAuthorizationToken"
+
         ]
         Effect   = "Allow"
         Resource = "arn:aws:ecr:eu-north-1:117889972608:repository/gatus-terraform-ecr"
@@ -240,6 +244,10 @@ data "aws_iam_policy_document" "github_actions_route_table_access" {
       "ec2:CreateInternetGateway",
       "ec2:CreateSecurityGroup",
       "ec2:DescribeNetworkInterfaces",
+      "ec2:DeleteRouteTable",
+      "ec2:DetachInternetGateway",
+      "ec2:DisassociateAddress",
+      "ec2:ReleaseAddress",
     ]
 
     resources = ["*"]
@@ -267,6 +275,10 @@ data "aws_iam_policy_document" "github_actions_route_table_access" {
       "ec2:CreateRouteTable",
       "ec2:CreateNatGateway",
       "ec2:DisassociateRouteTable",
+      "ec2:DeleteSubnet",
+      "ec2:DeleteSecurityGroup",
+      "ec2:DeleteRouteTable",
+      "ecs:DeregisterTaskDefinition"
     ]
 
    resources = [
@@ -315,6 +327,8 @@ data "aws_iam_policy_document" "github_actions_route_table_access" {
       "s3:GetBucketPolicy",
       "ecr:DescribeRepositories",
       "ecr:CreateRepository",
+      "ecr:GetDownloadUrlForLayer",
+      "ecr:BatchGetImage",
       "s3:PutEncryptionConfiguration",
       "acm:DescribeCertificate",
       "ecs:DescribeClusters",
@@ -331,7 +345,10 @@ data "aws_iam_policy_document" "github_actions_route_table_access" {
       "ecs:UpdateService",
       "ecs:DeleteService",
       "acm:DeleteCertificate",
-      "iam:DetachRolePolicy"
+      "iam:DetachRolePolicy",
+      "iam:DeletePolicy",
+      "ecs:DeregisterTaskDefinition",
+      "ec2:DeleteNatGateway"
     ]
     resources = ["*"]
   }
@@ -343,7 +360,8 @@ data "aws_iam_policy_document" "github_actions_route_table_access" {
       "iam:CreateRole",
       "iam:CreatePolicy",
       "iam:AttachRolePolicy",
-      "iam:PassRole"
+      "iam:PassRole",
+      "iam:DeleteRole"
     ]
     resources = [
       "arn:aws:iam::117889972608:role/gatus-execution-role",
