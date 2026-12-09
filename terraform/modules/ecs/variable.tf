@@ -20,3 +20,8 @@ variable "target_group_arn" {
   description = "ALB Target Gropup ARN"
   type        = string
 }
+
+variable "ecr_sha" {
+  description = "The Git commit SHA used as the Docker image tag"
+  type        = string
+}

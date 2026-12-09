@@ -48,3 +48,8 @@ variable "domain_name" {
   description = "Domain name for the ACM certificate"
   type        = string
 }
+
+variable "ecr_sha" {
+  description = "The Git commit SHA used as the Docker image tag"
+  type        = string
+}

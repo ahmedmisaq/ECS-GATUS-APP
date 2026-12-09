@@ -43,7 +43,7 @@ module "ecs" {
   sg_ecs             = module.sg.Gatus_Security_Group_ecs_id
   private_subnet_ids = module.networking.Private_subnet_ids
   target_group_arn   = module.alb.alb_target_group_arn
-  ecr_sha            = module.ecr.ecr_sha.arn
+  ecr_sha            = var.ecr_sha
 }
 
 module "IAM" {
