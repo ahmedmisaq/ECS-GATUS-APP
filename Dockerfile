@@ -21,5 +21,5 @@ ENV GATUS_CONFIG_PATH="/config/config.yaml"
 ENV GATUS_LOG_LEVEL="INFO"
 ENV PORT="8080"
 EXPOSE 8080
-USER ahmedmisaq
+USER ahmedisaq
 ENTRYPOINT ["/gatus"]
