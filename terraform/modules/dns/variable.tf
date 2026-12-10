@@ -14,3 +14,8 @@ variable "cloudflare_dns_name" {
   type        = string
   default     = "gatus.aisaq.co.uk"
 }
+
+variable "dns_name" {
+  description = "DNS Name"
+  type        = string
+}

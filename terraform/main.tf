@@ -34,6 +34,7 @@ data "aws_caller_identity" "current" {}
 module "dns" {
   source      = "./modules/dns"
   domain_name = var.domain_name
+  dns_name = module.alb.dns_name
 }
 
 module "ecs" {
