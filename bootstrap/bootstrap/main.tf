@@ -5,7 +5,7 @@ resource "aws_s3_bucket" "alb_logs" {
     Name        = "alb-logs"
     Environment = "prod"
   }
-      lifecycle {
+  lifecycle {
     prevent_destroy = true
   }
 }
@@ -48,8 +48,8 @@ resource "aws_s3_bucket" "tf_remote_state" {
   bucket        = "gatus-remote-state432102"
   force_destroy = false
   lifecycle {
-  prevent_destroy = true
-}
+    prevent_destroy = true
+  }
 }
 
 resource "aws_s3_bucket_versioning" "tf_remote_state" {
@@ -281,38 +281,38 @@ data "aws_iam_policy_document" "github_actions_route_table_access" {
       "ecs:DeregisterTaskDefinition"
     ]
 
-   resources = [
-    "arn:aws:ec2:eu-north-1:117889972608:vpc/*",
-    "arn:aws:ec2:eu-north-1:117889972608:elastic-ip/*",
-    "arn:aws:ec2:eu-north-1:117889972608:subnet/*",
-    "arn:aws:ec2:eu-north-1:117889972608:internet-gateway/*",
-    "arn:aws:ec2:eu-north-1:117889972608:security-group/*",
-    "arn:aws:ec2:eu-north-1:117889972608:security-group/*",
-    "arn:aws:ec2:eu-north-1:117889972608:route-table/*",
-    "arn:aws:ec2:eu-north-1:117889972608:subnet/*",
-    "arn:aws:ec2:eu-north-1:117889972608:natgateway/*"
-  ]
+    resources = [
+      "arn:aws:ec2:eu-north-1:117889972608:vpc/*",
+      "arn:aws:ec2:eu-north-1:117889972608:elastic-ip/*",
+      "arn:aws:ec2:eu-north-1:117889972608:subnet/*",
+      "arn:aws:ec2:eu-north-1:117889972608:internet-gateway/*",
+      "arn:aws:ec2:eu-north-1:117889972608:security-group/*",
+      "arn:aws:ec2:eu-north-1:117889972608:security-group/*",
+      "arn:aws:ec2:eu-north-1:117889972608:route-table/*",
+      "arn:aws:ec2:eu-north-1:117889972608:subnet/*",
+      "arn:aws:ec2:eu-north-1:117889972608:natgateway/*"
+    ]
   }
 
   statement {
-  sid    = "ECSWriteAccess"
-  effect = "Allow"
+    sid    = "ECSWriteAccess"
+    effect = "Allow"
 
-  actions = [
-    "ecs:CreateCluster",
-    "ecs:TagResource",
-    "ecs:RegisterTaskDefinition",
-    "ecs:DeregisterTaskDefinition",
-    "ecs:CreateService",
-    "ecs:DeleteCluster",
-    "ec2:DeleteSecurityGroup",
-    "ecs:DeregisterTaskDefinition"
-  ]
+    actions = [
+      "ecs:CreateCluster",
+      "ecs:TagResource",
+      "ecs:RegisterTaskDefinition",
+      "ecs:DeregisterTaskDefinition",
+      "ecs:CreateService",
+      "ecs:DeleteCluster",
+      "ec2:DeleteSecurityGroup",
+      "ecs:DeregisterTaskDefinition"
+    ]
 
-  resources = [
-    "arn:aws:ecs:eu-north-1:117889972608:cluster/gatus-app"
-  ]
-}
+    resources = [
+      "arn:aws:ecs:eu-north-1:117889972608:cluster/gatus-app"
+    ]
+  }
 
   statement {
     sid    = "IAMReadAccess"
@@ -352,7 +352,7 @@ data "aws_iam_policy_document" "github_actions_route_table_access" {
     ]
     resources = ["*"]
   }
-    statement {
+  statement {
     sid    = "IAMWriteAccess"
     effect = "Allow"
 
@@ -366,7 +366,7 @@ data "aws_iam_policy_document" "github_actions_route_table_access" {
     resources = [
       "arn:aws:iam::117889972608:role/gatus-execution-role",
       "arn:aws:iam::117889972608:policy/gatus-app-ecr"
-  ]
+    ]
   }
 
   statement {

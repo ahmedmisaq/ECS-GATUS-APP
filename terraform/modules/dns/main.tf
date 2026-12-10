@@ -27,7 +27,7 @@ resource "aws_acm_certificate" "certificate" {
 }
 
 resource "cloudflare_dns_record" "dns_validation" {
-  for_each = toset([var.domain_name]) 
+  for_each = toset([var.domain_name])
 
   zone_id = data.cloudflare_zone.zone_lookup.id
   name    = one(aws_acm_certificate.certificate.domain_validation_options).resource_record_name
@@ -49,5 +49,5 @@ resource "cloudflare_dns_record" "gatus_dns" {
   ttl     = 3600
   type    = "CNAME"
   proxied = false
-  content = "gatus-terraform-alb-1771821270.eu-north-1.elb.amazonaws.com"
+  content = var.dns_name
 }
