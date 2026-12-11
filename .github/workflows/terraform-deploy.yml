@@ -1,0 +1,69 @@
+name: Terraform Deploy
+
+on:
+#  push:
+#   branches: [main]
+
+  workflow_run:
+    workflows: [CI - Build & Push]
+    types: [completed]
+    branches: [main]
+  
+  workflow_dispatch:          
+
+permissions:
+ id-token: write
+ contents: read
+
+env:
+    AWS_REGION: eu-north-1
+    CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+    TF_VAR_ecr_sha: ${{ github.event.workflow_run.head_sha || github.sha }}
+jobs:
+  
+    deploy:
+      name: Deploy
+      runs-on: ubuntu-latest   
+
+      defaults:
+        run:
+         working-directory: ./terraform  
+
+      steps:
+        - name: Checkout code
+          uses: actions/checkout@v7
+          with:
+            ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+        - name: Configure AWS credentials (OIDC)
+          uses: aws-actions/configure-aws-credentials@v4
+          with:
+           role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+           aws-region: ${{ env.AWS_REGION }}  
+
+              
+        - name: Verify deployment SHA
+          run: |
+           echo "Deploying image SHA: $TF_VAR_ecr_sha"
+           aws ecr describe-images \
+           --repository-name gatus-terraform-ecr \
+           --image-ids imageTag="$TF_VAR_ecr_sha" \
+           --region "$AWS_REGION"     
+        
+        - name: Install Terraform
+          uses: hashicorp/setup-terraform@v4 
+          
+        - name: Terraform Init
+          id: init
+          run: terraform init -input=false
+
+        - name: Terraform Validate
+          id: validate
+          run: terraform validate 
+
+        - name: Terraform Plan
+          id: plan
+          run: terraform plan -no-color -input=false
+
+        - name: Terraform Apply
+          id: apply
+          run: terraform apply -auto-approve
