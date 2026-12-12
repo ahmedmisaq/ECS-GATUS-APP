@@ -3,7 +3,9 @@ name: Docker Build & Push
 on:
 
   push:
-    branches: [main]
+    branches: 
+      - main
+      - feature/caddy-migration
 
 concurrency:
   group: build-${{ github.ref }}
