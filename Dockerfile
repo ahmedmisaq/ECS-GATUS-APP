@@ -1,25 +1,49 @@
+# Stage 1 - Build Caddy
 FROM golang:alpine AS builder
-RUN addgroup -S gatus && adduser -S ahmedisaq -G gatus
-RUN apk --update add ca-certificates
+
+RUN addgroup -S -g 10001 caddy && \
+    adduser -S -D -H -u 10001 -G caddy ahmedisaq
+
+RUN apk add --no-cache ca-certificates
+
 WORKDIR /app
-COPY gatus/ .
+
+COPY caddy-master/ .
+
 RUN go mod tidy -diff
-RUN CGO_ENABLED=0 GOOS=linux go build -a -installsuffix cgo -o gatus .
 
-# Run Tests inside docker image if you don't have a configured go environment
-#RUN apk update && apk add --virtual build-dependencies build-base gcc
-#RUN go test ./... -mod vendor
+RUN CGO_ENABLED=0 GOOS=linux go build -o /app/caddy ./cmd/caddy
 
-# Run the binary on an empty container
+# Prepare runtime directories
+RUN mkdir -p /config /data
+
+
+# Stage 2 - Minimal runtime image
 FROM scratch
-COPY --from=builder /etc/passwd /etc/passwd 
+
+# Copy user and group information
+COPY --from=builder /etc/passwd /etc/passwd
 COPY --from=builder /etc/group /etc/group
-COPY --from=builder /app/gatus .
-COPY --from=builder /app/config.yaml ./config/config.yaml
+
+# Copy Caddy binary and configuration
+COPY --from=builder /app/caddy /caddy
+COPY Caddyfile /etc/caddy/Caddyfile
+
+# Copy CA certificates
 COPY --from=builder /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
-ENV GATUS_CONFIG_PATH="/config/config.yaml"
-ENV GATUS_LOG_LEVEL="INFO"
-ENV PORT="8080"
+
+# Copy writable runtime directories
+COPY --from=builder --chown=10001:10001 /config /config
+COPY --from=builder --chown=10001:10001 /data /data
+
+# Configure runtime environment
+ENV XDG_CONFIG_HOME=/config
+ENV XDG_DATA_HOME=/data
+
 EXPOSE 8080
-USER ahmedisaq
-ENTRYPOINT ["/gatus"]
+
+# Run as non-root
+USER 10001:10001
+
+ENTRYPOINT ["/caddy"]
+CMD ["run", "--config", "/etc/caddy/Caddyfile", "--adapter", "caddyfile"]
