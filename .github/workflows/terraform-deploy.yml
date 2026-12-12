@@ -7,7 +7,7 @@ on:
   workflow_run:
     workflows: [Docker Build & Push]
     types: [completed]
-    branches: [main]
+    branches: [feature/caddy-migration]
   
   workflow_dispatch:          
 
