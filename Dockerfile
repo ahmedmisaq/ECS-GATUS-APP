@@ -1,25 +1,39 @@
-FROM golang:alpine AS builder
-RUN addgroup -S gatus && adduser -S ahmedisaq -G gatus
-RUN apk --update add ca-certificates
-WORKDIR /app
-COPY gatus/ .
-RUN go mod tidy -diff
-RUN CGO_ENABLED=0 GOOS=linux go build -a -installsuffix cgo -o gatus .
+# Stage 1 - Build backend
+FROM golang:1.27-bookworm AS server-builder
 
-# Run Tests inside docker image if you don't have a configured go environment
-#RUN apk update && apk add --virtual build-dependencies build-base gcc
-#RUN go test ./... -mod vendor
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    gcc \
+    libc6-dev \
+    && rm -rf /var/lib/apt/lists/*
 
-# Run the binary on an empty container
-FROM scratch
-COPY --from=builder /etc/passwd /etc/passwd 
-COPY --from=builder /etc/group /etc/group
-COPY --from=builder /app/gatus .
-COPY --from=builder /app/config.yaml ./config/config.yaml
-COPY --from=builder /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
-ENV GATUS_CONFIG_PATH="/config/config.yaml"
-ENV GATUS_LOG_LEVEL="INFO"
-ENV PORT="8080"
-EXPOSE 8080
+RUN groupadd -g 10001 fider && useradd -m  -u 10001 ahmedisaq -g fider && \
+    mkdir -p /server /go && \
+    chown -R ahmedisaq:fider /server /go
+
+WORKDIR /server
+
+ENV HOME=/home/ahmedisaq
+ENV GOPATH=/go
+ENV GOCACHE=/home/ahmedisaq/.cache/go-build
+
 USER ahmedisaq
-ENTRYPOINT ["/gatus"]
+
+COPY --chown=ahmedisaq:fider fider/go.mod fider/go.sum ./
+
+RUN --mount=type=cache,id=fider-go-mod-nonroot,target=/go/pkg/mod,uid=10001,gid=10001 \
+    go mod download
+
+COPY --chown=ahmedisaq:fider fider/ ./
+
+ARG COMMITHASH
+ARG VERSION
+ARG TARGETOS
+ARG TARGETARCH
+
+RUN --mount=type=cache,id=fider-go-mod-nonroot,target=/go/pkg/mod,uid=10001,gid=10001 \
+    --mount=type=cache,id=fider-go-build-nonroot,target=/home/ahmedisaq/.cache/go-build,uid=10001,gid=10001 \
+    COMMITHASH=${COMMITHASH} VERSION=${VERSION} \
+    GOOS=${TARGETOS} GOARCH=${TARGETARCH} \
+    make build-server
+    
