@@ -37,3 +37,27 @@ RUN --mount=type=cache,id=fider-go-mod-nonroot,target=/go/pkg/mod,uid=10001,gid=
     GOOS=${TARGETOS} GOARCH=${TARGETARCH} \
     make build-server
     
+
+# Stage 2 - Build Frontend 
+
+FROM node:24-bookworm AS ui-builder 
+
+WORKDIR /ui
+
+RUN groupadd -g 10001 fider && useradd -m  -u 10001 ahmedisaq -g fider && \
+    chown -R ahmedisaq:fider /ui 
+
+ENV HOME=/home/ahmedisaq    
+
+USER ahmedisaq
+
+
+COPY --chown=ahmedisaq:10001 fider/package.json fider/package-lock.json ./
+
+RUN --mount=type=cache,id=fider-frontend-nonroot,target=/home/ahmedisaq/.npm,uid=10001,gid=10001 \
+    npm ci --maxsockets 1
+
+COPY --chown=ahmedisaq:10001 fider/ .
+
+RUN make build-ssr
+RUN make build-ui
