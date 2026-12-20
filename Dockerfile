@@ -51,7 +51,6 @@ ENV HOME=/home/ahmedisaq
 
 USER ahmedisaq
 
-
 COPY --chown=ahmedisaq:10001 fider/package.json fider/package-lock.json ./
 
 RUN --mount=type=cache,id=fider-frontend-nonroot,target=/home/ahmedisaq/.npm,uid=10001,gid=10001 \
@@ -61,3 +60,41 @@ COPY --chown=ahmedisaq:10001 fider/ .
 
 RUN make build-ssr
 RUN make build-ui
+
+
+# Stage 3 - Production Build
+
+FROM debian:bookworm-slim
+
+RUN apt-get update && apt-get install -y ca-certificates --no-install-recommends \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+RUN groupadd -g 10001 fider && useradd -m  -u 10001 ahmedisaq -g fider
+
+ENV HOME=/home/ahmedisaq  
+
+USER ahmedisaq
+
+COPY --from=server-builder /server/migrations /app/migrations
+COPY --from=server-builder /server/fider /app/fider
+COPY --from=server-builder /server/views /app/views
+COPY --from=server-builder /server/locale /app/locale
+COPY --from=server-builder /server/static /app/static
+
+
+COPY --from=ui-builder /ui/dist /app/dist
+COPY --from=ui-builder /ui/ssr.js /app/ssr.js
+COPY --from=ui-builder /ui/favicon.png /app/favicon.png
+COPY --from=ui-builder /ui/robots.txt /app/robots.txt
+
+EXPOSE 3000
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=60s --retries=3 CMD [ "./fider", "ping" ]
+
+
+
+
+
+
