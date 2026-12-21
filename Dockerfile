@@ -38,6 +38,8 @@ RUN --mount=type=cache,id=fider-go-mod-nonroot,target=/go/pkg/mod,uid=10001,gid=
     make build-server
     
 
+    
+
 # Stage 2 - Build Frontend 
 
 FROM node:24-bookworm AS ui-builder 
@@ -93,7 +95,7 @@ EXPOSE 3000
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=60s --retries=3 CMD [ "./fider", "ping" ]
 
-
+CMD [ "sh", "-c", "./fider migrate && exec ./fider" ]
 
 
 
