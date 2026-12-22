@@ -37,9 +37,7 @@ RUN --mount=type=cache,id=fider-go-mod-nonroot,target=/go/pkg/mod,uid=10001,gid=
     GOOS=${TARGETOS} GOARCH=${TARGETARCH} \
     make build-server
     
-
     
-
 # Stage 2 - Build Frontend 
 
 FROM node:24-bookworm AS ui-builder 
@@ -79,17 +77,17 @@ ENV HOME=/home/ahmedisaq
 
 USER ahmedisaq
 
-COPY --from=server-builder /server/migrations /app/migrations
-COPY --from=server-builder /server/fider /app/fider
-COPY --from=server-builder /server/views /app/views
-COPY --from=server-builder /server/locale /app/locale
-COPY --from=server-builder /server/static /app/static
+COPY --from=server-builder --chown=0:0 /server/migrations /app/migrations
+COPY --from=server-builder --chown=0:0 /server/fider /app/fider
+COPY --from=server-builder --chown=0:0 /server/views /app/views
+COPY --from=server-builder --chown=0:0 /server/locale /app/locale
+COPY --from=server-builder --chown=0:0 /server/static /app/static
 
 
-COPY --from=ui-builder /ui/dist /app/dist
-COPY --from=ui-builder /ui/ssr.js /app/ssr.js
-COPY --from=ui-builder /ui/favicon.png /app/favicon.png
-COPY --from=ui-builder /ui/robots.txt /app/robots.txt
+COPY --from=ui-builder --chown=0:0 /ui/dist /app/dist
+COPY --from=ui-builder --chown=0:0 /ui/ssr.js /app/ssr.js
+COPY --from=ui-builder --chown=0:0 /ui/favicon.png /app/favicon.png
+COPY --from=ui-builder --chown=0:0 /ui/robots.txt /app/robots.txt
 
 EXPOSE 3000
 
