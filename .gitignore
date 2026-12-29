@@ -12,3 +12,11 @@ terraform.rc
 delete oidc-test.yml
 .github/workflows/olddeploy.yml
 .github/workflows/delete oidc-test.yml
+.env
+.env.*
+!.env.example
+**/node_modules/
+**/dist/
+.DS_Store
+*.tfvars
+*.tfvars.json
