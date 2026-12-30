@@ -1,0 +1,17 @@
+@use "@fider/assets/styles/variables.scss" as *;
+
+.c-form-field {
+  margin-bottom: spacing(7);
+
+  > label {
+    display: block;
+    font-size: get("font.size.base");
+    margin-bottom: spacing(1);
+    font-weight: 600;
+  }
+
+  // Rows and grids keep the gap so the next field doesn't butt up against them
+  &:last-child:not(.flex-x > &):not(.grid > &) {
+    margin-bottom: 0;
+  }
+}
